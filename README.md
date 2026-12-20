@@ -1,6 +1,6 @@
 # chilen.dev
 
-Static website for [Chilen](https://github.com/tpaau/chilen), built with
+Static website for [Chilen](https://github.com/Chilen-dev/chilen), built with
 [Jekyll](https://jekyllrb.com) and vanilla CSS on top of a Material Design 3-style token system.
 
 ## Requirements
