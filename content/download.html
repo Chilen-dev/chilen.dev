@@ -3,6 +3,7 @@ permalink: /download
 title: Download Chilen
 layout: subpage
 css: [code-with-copy, tooltip, os-section]
+js: [releases]
 fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounded_Filled_28pt-Regular, NotoSansMono-Regular]
 ---
 
@@ -199,6 +200,10 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
     color: var(--on-error-container);
   }
 
+  #downloads .installation .caution[hidden] {
+    display: none;
+  }
+
   #downloads .installation .caution .icon {
     font-size: var(--icon-size-larger);
     margin: 0;
@@ -286,19 +291,33 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
     </div>
   </div>
 
+  <div class="arch-picker">
+    <p class="arch-label">CPU architecture</p>
+    <div class="arch-group" role="group" aria-label="CPU architecture">
+      <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
+      <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
+    </div>
+    <p class="arch-description" data-arch-description></p>
+    <p class="arch-note" data-arch-note></p>
+  </div>
+
   <div class="cards">
-    <!-- TODO: Releases should be fetched from GitHub, currently placeholders -->
-    <section class="download-card primary" id="linux">
+    <section
+      class="download-card primary"
+      id="linux"
+      data-releases
+      data-repo="{{ site.project_repo_url | remove: 'https://github.com/' }}"
+    >
       <div id="left">
         <div class="heading-row">
           <h2>Linux</h2>
-          <p class="version">v0.1.0</p>
+          <p class="version" data-version hidden>v0.1.0</p>
         </div>
-        <p id="release-date">Release date to be announced!</p>
+        <p id="release-date" data-release-date>Releases 24th of December!</p>
       </div>
       <div id="right">
         <div class="os-section">
-          <button disabled>
+          <button disabled data-format="flatpak">
             <p class="icon filled">box</p>
             <div>
               <p class="label">Flatpak</p>
@@ -306,7 +325,7 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
             </div>
             <p class="download-icon icon filled">download</p>
           </button>
-          <button disabled>
+          <button disabled data-format="appimage">
             <p class="icon filled">manufacturing</p>
             <div>
               <p class="label">AppImage</p>
@@ -314,7 +333,23 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
             </div>
             <p class="download-icon icon filled">download</p>
           </button>
-          <p class="notice">Flatpak and AppImage packages aren't available yet. In the meantime, you can <a href="#installation">install Chilen from source</a>.</p>
+          <button disabled data-format="deb">
+            <p class="icon filled">deployed_code</p>
+            <div>
+              <p class="label">deb</p>
+              <p class="description">For Debian, Ubuntu and derivatives</p>
+            </div>
+            <p class="download-icon icon filled">download</p>
+          </button>
+          <button disabled data-format="rpm">
+            <p class="icon filled">widgets</p>
+            <div>
+              <p class="label">rpm</p>
+              <p class="description">For Fedora, openSUSE and derivatives</p>
+            </div>
+            <p class="download-icon icon filled">download</p>
+          </button>
+          <p class="notice" role="status" data-notice>Release packages aren't available yet. In the meantime, you can <a href="#installation">install Chilen from source</a>.</p>
         </div>
       </div>
       <div class="decorative-shape">

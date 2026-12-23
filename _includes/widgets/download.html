@@ -1,4 +1,18 @@
-<div id="download-section">
+<div class="arch-picker">
+  <p class="arch-label">CPU architecture</p>
+  <div class="arch-group" role="group" aria-label="CPU architecture">
+    <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
+    <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
+  </div>
+  <p class="arch-description" data-arch-description></p>
+  <p class="arch-note" data-arch-note></p>
+</div>
+
+<div
+  id="download-section"
+  data-releases
+  data-repo="{{ site.project_repo_url | remove: 'https://github.com/' }}"
+>
   <style>
     #download-section {
       display: flex;
@@ -123,13 +137,12 @@
     }
   </style>
 
-  <!-- TODO: Releases should be fetched from GitHub, currently this is filled with placeholders -->
   <div id="left">
     <div class="heading-row">
       <h2>Get Chilen</h2>
-      <p id="version">v0.1.0</p>
+      <p id="version" data-version hidden>v0.1.0</p>
     </div>
-    <p id="release-date">Release date to be announced!</p>
+    <p id="release-date" data-release-date>Releases 24th of December!</p>
     <button
       id="download-button"
       class="medium rounded filled-primary"
@@ -142,7 +155,7 @@
   <div id="right">
     <div class="os-section">
       <p class="os-name">Linux</p>
-      <button disabled>
+      <button disabled data-format="flatpak">
         <p class="icon filled">box</p>
         <div>
           <p class="label">Flatpak</p>
@@ -150,7 +163,7 @@
         </div>
         <p class="download-icon icon filled">download</p>
       </button>
-      <button disabled>
+      <button disabled data-format="appimage">
         <p class="icon filled">manufacturing</p>
         <div>
           <p class="label">AppImage</p>
@@ -158,7 +171,23 @@
         </div>
         <p class="download-icon icon filled">download</p>
       </button>
-      <p class="notice">Flatpak and AppImage packages aren't available yet. In the meantime, you can <a href="/download#installation">install Chilen from source</a>.</p>
+      <button disabled data-format="deb">
+        <p class="icon filled">deployed_code</p>
+        <div>
+          <p class="label">deb</p>
+          <p class="description">For Debian, Ubuntu and derivatives</p>
+        </div>
+        <p class="download-icon icon filled">download</p>
+      </button>
+      <button disabled data-format="rpm">
+        <p class="icon filled">widgets</p>
+        <div>
+          <p class="label">rpm</p>
+          <p class="description">For Fedora, openSUSE and derivatives</p>
+        </div>
+        <p class="download-icon icon filled">download</p>
+      </button>
+      <p class="notice" role="status" data-notice>Release packages aren't available yet. In the meantime, you can <a href="/download#installation">install Chilen from source</a>.</p>
     </div>
     <hr>
     <div class="os-section">

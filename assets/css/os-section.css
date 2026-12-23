@@ -107,3 +107,131 @@
     display: none;
   }
 }
+
+.arch-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-smaller);
+  margin-top: var(--spacing-regular);
+}
+
+.arch-picker .arch-label {
+  margin: 0;
+  font-family: GoogleFlex-Medium;
+  font-size: var(--font-size-small);
+  color: var(--on-surface-variant);
+}
+
+.arch-picker .arch-description {
+  margin: 0;
+  max-width: 32rem;
+  font-size: var(--font-size-smaller);
+  color: var(--on-surface-variant);
+  opacity: 0.9;
+}
+
+.arch-picker .arch-note {
+  margin: 0;
+  font-size: var(--font-size-smaller);
+  color: var(--on-surface-variant);
+  opacity: 0.7;
+}
+
+.arch-picker .arch-note[hidden] {
+  display: none;
+}
+
+.arch-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  --arch-radius: 20px;
+  --arch-inner: 8px;
+  --arch-pressed: 4px;
+}
+
+.arch-group button {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 40px;
+  padding-inline: var(--spacing-regular);
+  background-color: var(--secondary-container);
+  color: var(--on-secondary-container);
+  border: 0;
+  border-radius: var(--arch-inner);
+  font-family: GoogleFlex-Regular;
+  font-size: var(--font-size-small);
+  transition:
+    background-color 250ms var(--easing-standard),
+    color 250ms var(--easing-standard),
+    border-radius 425ms var(--easing-emphasized-decelerate);
+}
+
+.arch-group button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 100ms var(--easing-standard);
+}
+
+.arch-group button:hover::before {
+  opacity: var(--hover-state-layer-opacity);
+}
+
+.arch-group button:active::before {
+  opacity: var(--pressed-state-layer-opacity);
+}
+
+.arch-group button:first-child {
+  border-radius: var(--arch-radius) var(--arch-inner) var(--arch-inner)
+    var(--arch-radius);
+}
+
+.arch-group button:last-child {
+  border-radius: var(--arch-inner) var(--arch-radius) var(--arch-radius)
+    var(--arch-inner);
+}
+
+.arch-group button[aria-pressed="true"] {
+  border-radius: var(--arch-radius);
+  background-color: var(--secondary);
+  color: var(--on-secondary);
+}
+
+.arch-group button::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.arch-group button:first-child:active {
+  border-radius: var(--arch-radius) var(--arch-pressed) var(--arch-pressed)
+    var(--arch-radius);
+}
+
+.arch-group button:last-child:active {
+  border-radius: var(--arch-pressed) var(--arch-radius) var(--arch-radius)
+    var(--arch-pressed);
+}
+
+.arch-group button:focus-visible {
+  outline: 2px solid var(--on-surface);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-group button {
+    transition: none;
+  }
+}
