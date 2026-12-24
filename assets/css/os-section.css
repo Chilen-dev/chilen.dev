@@ -111,30 +111,34 @@
 .arch-picker {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: start;
   gap: var(--spacing-smaller);
   margin-top: var(--spacing-regular);
+  min-width: max-content;
+  --arch-container: var(--card-container, var(--surface));
+  --arch-on-container: var(--card-on-container, var(--on-surface));
 }
 
 .arch-picker .arch-label {
   margin: 0;
   font-family: GoogleFlex-Medium;
   font-size: var(--font-size-small);
-  color: var(--on-surface-variant);
+  color: var(--arch-on-container);
 }
 
 .arch-picker .arch-description {
   margin: 0;
   max-width: 32rem;
+  min-width: 14rem;
   font-size: var(--font-size-smaller);
-  color: var(--on-surface-variant);
+  color: var(--arch-on-container);
   opacity: 0.9;
 }
 
 .arch-picker .arch-note {
   margin: 0;
   font-size: var(--font-size-smaller);
-  color: var(--on-surface-variant);
+  color: var(--arch-on-container);
   opacity: 0.7;
 }
 
@@ -161,8 +165,13 @@
   min-width: 48px;
   height: 40px;
   padding-inline: var(--spacing-regular);
-  background-color: var(--secondary-container);
-  color: var(--on-secondary-container);
+  white-space: nowrap;
+  background-color: color-mix(
+    in srgb,
+    var(--arch-on-container) 14%,
+    transparent
+  );
+  color: var(--arch-on-container);
   border: 0;
   border-radius: var(--arch-inner);
   font-family: GoogleFlex-Regular;
@@ -205,8 +214,8 @@
 
 .arch-group button[aria-pressed="true"] {
   border-radius: var(--arch-radius);
-  background-color: var(--secondary);
-  color: var(--on-secondary);
+  background-color: var(--arch-on-container);
+  color: var(--arch-container);
 }
 
 .arch-group button::after {
@@ -226,7 +235,7 @@
 }
 
 .arch-group button:focus-visible {
-  outline: 2px solid var(--on-surface);
+  outline: 2px solid var(--arch-on-container);
   outline-offset: 2px;
 }
 

@@ -1,17 +1,8 @@
-<div class="arch-picker">
-  <p class="arch-label">CPU architecture</p>
-  <div class="arch-group" role="group" aria-label="CPU architecture">
-    <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
-    <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
-  </div>
-  <p class="arch-description" data-arch-description></p>
-  <p class="arch-note" data-arch-note></p>
-</div>
-
 <div
   id="download-section"
   data-releases
   data-repo="{{ site.project_repo_url | remove: 'https://github.com/' }}"
+  style="--card-container: var(--primary-container); --card-on-container: var(--on-primary-container)"
 >
   <style>
     #download-section {
@@ -143,6 +134,15 @@
       <p id="version" data-version hidden>v0.1.0</p>
     </div>
     <p id="release-date" data-release-date>Releases 24th of December!</p>
+    <div class="arch-picker">
+      <p class="arch-label">CPU architecture</p>
+      <div class="arch-group" role="group" aria-label="CPU architecture">
+        <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
+        <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
+      </div>
+      <p class="arch-description" data-arch-description></p>
+      <p class="arch-note" data-arch-note></p>
+    </div>
     <button
       id="download-button"
       class="medium rounded filled-primary"
