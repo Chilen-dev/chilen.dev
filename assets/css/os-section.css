@@ -84,6 +84,13 @@
   text-align: center;
 }
 
+.os-section .more-options {
+  margin: var(--spacing-small) 0 0;
+  font-size: var(--font-size-smaller);
+  text-align: center;
+  opacity: 0.9;
+}
+
 .os-section .upcoming {
   display: flex;
   gap: var(--spacing-small);

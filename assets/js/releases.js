@@ -27,7 +27,6 @@
   const notice = card.querySelector("[data-notice]");
   const archDescription = document.querySelector("[data-arch-description]");
   const archNote = document.querySelector("[data-arch-note]");
-  const caution = document.querySelector("#installation .caution");
   const archButtons = [...document.querySelectorAll("[data-arch]")];
   const formatButtons = [...card.querySelectorAll("[data-format]")];
 
@@ -66,8 +65,6 @@
       month: "long",
       day: "numeric",
     })}`;
-    // The "git builds only" warning is obsolete once a tagged release exists.
-    if (caution) caution.hidden = true;
   }
 
   function renderFormats() {
@@ -129,7 +126,7 @@
       return response.json();
     })
     .then((data) => {
-      if (!data || !data.tag_name) return;
+      if (!data || !data.tag_name || data.draft || data.prerelease) return;
       release = data;
       render();
     })

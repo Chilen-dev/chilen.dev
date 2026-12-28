@@ -200,10 +200,6 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
     color: var(--on-error-container);
   }
 
-  #downloads .installation .caution[hidden] {
-    display: none;
-  }
-
   #downloads .installation .caution .icon {
     font-size: var(--icon-size-larger);
     margin: 0;
@@ -399,36 +395,34 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
   </div>
 
   <section class="installation" id="installation">
-    <span class="kicker" id="manual">MANUAL INSTALLATION</span>
+    <span class="kicker" id="manual">ADDITIONAL OPTIONS</span>
     <h2>Installation</h2>
-    <p>You can either build Chilen from source or use one of the official installation methods. If you wish to create a community build, <a href="{{ site.dev_contact_url }}">contact me</a> and I will happily list it here in a separate section!</p>
+    <p>Chilen can be installed from the AUR or built with Cargo. If you wish to create a community build, <a href="{{ site.dev_contact_url }}">contact me</a> and I will happily list it here in a separate section!</p>
 
     <div class="caution">
       <p class="icon filled">warning</p>
       <div>
-        <p class="label">Only git builds are available at this time</p>
-        <p class="description">Those builds are meant primarily for development purposes and testing. Daily driving Chilen as your music player is not recommended until a tagged release is published. It won't do anything destructive, but do expect issues!</p>
+        <p class="label">Git builds are development versions</p>
+        <p class="description">The chilen-git package tracks the latest commit and is meant primarily for development and testing. Do expect issues with those builds!</p>
       </div>
-    </div>
-
-    <div class="platform" id="fedora">
-      <h3>Fedora</h3>
-      <p>Enable the <a href="https://copr.fedorainfracloud.org/coprs/tpaau/chilen/"><code>tpaau/chilen</code></a> Copr repo:</p>
-      {% include widgets/code-with-copy.html content="dnf copr enable tpaau/chilen" %}
-      <p>Then install <code>chilen-git</code> on regular Fedora:</p>
-      {% include widgets/code-with-copy.html content="dnf install chilen-git" %}
-      <p>Or on Fedora Atomic:</p>
-      {% include widgets/code-with-copy.html content="rpm-ostree install chilen-git" %}
     </div>
 
     <div class="platform" id="arch">
       <h3>Arch Linux</h3>
-      {% capture arch_git %}git clone https://github.com/Chilen-dev/git-src-pkgbuild
-cd chilen-git-src-pkgbuild
-makepkg -si{% endcapture %}
-      {% include widgets/code-with-copy.html content=arch_git %}
-      <p>Or install the community build via an AUR helper:</p>
-      {% include widgets/code-with-copy.html content="yay -Syu chilen-git-src" %}
+      <p>Pick one of the AUR packages and install it with your helper of choice. The AUR packages are community builds - I don't maintain them, so please report any issues to their maintainers. Note that those do conflict with each other, and that's by design.</p>
+      <p><code>chilen</code> builds the latest tagged release from source:</p>
+      {% include widgets/code-with-copy.html content="yay -S chilen" %}
+      <p><code>chilen-bin</code> installs the prebuilt binary from the latest release:</p>
+      {% include widgets/code-with-copy.html content="yay -S chilen-bin" %}
+      <p><code>chilen-git</code> tracks the latest commit:</p>
+      {% include widgets/code-with-copy.html content="yay -S chilen-git" %}
+    </div>
+
+    <div class="platform" id="cargo">
+      <h3>Cargo</h3>
+      <p>Chilen can also be installed with <code>cargo</code>. The <a href="{{ site.project_repo_url }}/blob/main/CONTRIBUTING.md#building">build guide</a> lists the dependencies you need:</p>
+      {% capture cargo_install %}cargo install --git {{ site.project_repo_url }}{% endcapture %}
+      {% include widgets/code-with-copy.html content=cargo_install %}
     </div>
   </section>
 </div>
