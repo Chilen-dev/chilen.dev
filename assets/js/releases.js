@@ -38,10 +38,20 @@
   let channel = "stable";
   const detectedArch = detectArch();
 
-  // Each card carries its own architecture picker state.
+  // Each card carries its own architecture picker state. Format buttons are
+  // grouped by os-section so a missing Windows package reports under Windows.
   const views = cards.map((card) => {
     const releaseDate = card.querySelector("[data-release-date]");
     const notice = card.querySelector("[data-notice]");
+    const groups = [...card.querySelectorAll(".os-section")]
+      .map((section) => ({
+        buttons: [...section.querySelectorAll("[data-format]")],
+        notice: section.querySelector("[data-notice]"),
+      }))
+      .filter((group) => group.buttons.length > 0);
+    if (!groups.length) {
+      groups.push({ buttons: [...card.querySelectorAll("[data-format]")], notice });
+    }
     return {
       card,
       version: card.querySelector("[data-version]"),
@@ -53,6 +63,7 @@
       archDescription: card.querySelector("[data-arch-description]"),
       archNote: card.querySelector("[data-arch-note]"),
       formatButtons: [...card.querySelectorAll("[data-format]")],
+      groups,
       arch: detectedArch,
     };
   });
@@ -98,21 +109,27 @@
     });
   }
 
-  // A card may not have a notice element; status messages are optional.
-  function setNotice(view, html) {
-    if (!view.notice) return;
-    view.notice.innerHTML = html;
-    view.notice.hidden = false;
+  function setNotice(notice, html) {
+    if (!notice) return;
+    notice.innerHTML = html;
+    notice.hidden = false;
   }
 
-  function clearNotice(view) {
-    if (view.notice) view.notice.hidden = true;
+  function clearNotice(notice) {
+    if (notice) notice.hidden = true;
+  }
+
+  function setViewNotice(view, html) {
+    setNotice(view.notice, html);
+    view.groups.forEach((group) => {
+      if (group.notice && group.notice !== view.notice) clearNotice(group.notice);
+    });
   }
 
   function renderPlaceholder(view) {
     if (view.version) view.version.hidden = true;
     if (view.releaseDate) view.releaseDate.textContent = view.placeholderDate;
-    setNotice(view, view.placeholderNotice);
+    setViewNotice(view, view.placeholderNotice);
     disableFormats(view);
   }
 
@@ -124,7 +141,7 @@
     disableFormats(view);
     if (view.version) view.version.hidden = true;
     if (view.releaseDate) view.releaseDate.textContent = "No nightly builds yet.";
-    setNotice(
+    setViewNotice(
       view,
       "No nightly builds are published yet. " +
       `<a href="https://github.com/${repo}/releases">Watch the releases page</a>.`
@@ -135,7 +152,7 @@
     disableFormats(view);
     if (view.version) view.version.hidden = true;
     if (view.releaseDate) view.releaseDate.textContent = view.placeholderDate;
-    setNotice(
+    setViewNotice(
       view,
       "Couldn't load releases right now. Try the " +
       `<a href="https://github.com/${repo}/releases">releases page</a> ` +
@@ -158,33 +175,35 @@
   }
 
   function renderFormats(view, release) {
-    let missing = 0;
-    view.formatButtons.forEach((button) => {
-      const asset = findAsset(release, button.dataset.format, view.arch);
-      if (!asset) {
-        missing += 1;
-        button.disabled = true;
-        button.onclick = null;
+    const link = `<a href="${release.html_url}">See the release page</a>`;
+    view.groups.forEach((group) => {
+      let missing = 0;
+      group.buttons.forEach((button) => {
+        const asset = findAsset(release, button.dataset.format, view.arch);
+        if (!asset) {
+          missing += 1;
+          button.disabled = true;
+          button.onclick = null;
+          return;
+        }
+        button.disabled = false;
+        button.onclick = () => {
+          location.href = asset.browser_download_url;
+        };
+      });
+
+      if (missing === 0) {
+        clearNotice(group.notice);
         return;
       }
-      button.disabled = false;
-      button.onclick = () => {
-        location.href = asset.browser_download_url;
-      };
+
+      setNotice(
+        group.notice,
+        missing === group.buttons.length
+          ? `No ${view.arch} packages in this release yet. ${link}.`
+          : `Some ${view.arch} packages aren't available yet. ${link} for the rest.`
+      );
     });
-
-    if (missing === 0) {
-      clearNotice(view);
-      return;
-    }
-
-    const link = `<a href="${release.html_url}">See the release page</a>`;
-    setNotice(
-      view,
-      missing === view.formatButtons.length
-        ? `No ${view.arch} packages in this release yet. ${link}.`
-        : `Some ${view.arch} packages aren't available yet. ${link} for the rest.`
-    );
   }
 
   function renderView(view) {
