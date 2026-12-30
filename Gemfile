@@ -10,6 +10,12 @@ source "https://rubygems.org"
 gem "jekyll", "~> 4.4.1"
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.5"
+# eventmachine 1.2.7 (the latest release) fails to compile on Ruby 4.1 because
+# the untyped Data_Wrap_Struct API was removed. Upstream fixed it on master, so
+# pull it from git until a release with the fix is out.
+gem "eventmachine", git: "https://github.com/eventmachine/eventmachine", branch: "master"
+# liquid (via jekyll) requires bigdecimal, which is no longer a default gem since Ruby 3.4.
+gem "bigdecimal"
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
 # gem "github-pages", group: :jekyll_plugins

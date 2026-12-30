@@ -115,55 +115,55 @@
   }
 }
 
-.arch-picker {
+.picker {
   display: flex;
   flex-direction: column;
   align-items: start;
   gap: var(--spacing-smaller);
   margin-top: var(--spacing-regular);
   min-width: max-content;
-  --arch-container: var(--card-container, var(--surface));
-  --arch-on-container: var(--card-on-container, var(--on-surface));
+  --picker-container: var(--card-container, var(--surface));
+  --picker-on-container: var(--card-on-container, var(--on-surface));
 }
 
-.arch-picker .arch-label {
+.picker .picker-label {
   margin: 0;
   font-family: GoogleFlex-Medium;
   font-size: var(--font-size-small);
-  color: var(--arch-on-container);
+  color: var(--picker-on-container);
 }
 
-.arch-picker .arch-description {
+.picker .picker-description {
   margin: 0;
   max-width: 32rem;
   min-width: 14rem;
   font-size: var(--font-size-smaller);
-  color: var(--arch-on-container);
+  color: var(--picker-on-container);
   opacity: 0.9;
 }
 
-.arch-picker .arch-note {
+.picker .picker-note {
   margin: 0;
   font-size: var(--font-size-smaller);
-  color: var(--arch-on-container);
+  color: var(--picker-on-container);
   opacity: 0.7;
 }
 
-.arch-picker .arch-note[hidden] {
+.picker .picker-note[hidden] {
   display: none;
 }
 
-.arch-group {
+.picker-group {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  --arch-radius: 20px;
-  --arch-inner: 8px;
-  --arch-pressed: 4px;
+  --picker-radius: 20px;
+  --picker-inner: 8px;
+  --picker-pressed: 4px;
 }
 
-.arch-group button {
+.picker-group button {
   position: relative;
   z-index: 0;
   display: flex;
@@ -175,12 +175,12 @@
   white-space: nowrap;
   background-color: color-mix(
     in srgb,
-    var(--arch-on-container) 14%,
+    var(--picker-on-container) 14%,
     transparent
   );
-  color: var(--arch-on-container);
+  color: var(--picker-on-container);
   border: 0;
-  border-radius: var(--arch-inner);
+  border-radius: var(--picker-inner);
   font-family: GoogleFlex-Regular;
   font-size: var(--font-size-small);
   transition:
@@ -189,7 +189,7 @@
     border-radius 425ms var(--easing-emphasized-decelerate);
 }
 
-.arch-group button::before {
+.picker-group button::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -201,53 +201,53 @@
   transition: opacity 100ms var(--easing-standard);
 }
 
-.arch-group button:hover::before {
+.picker-group button:hover::before {
   opacity: var(--hover-state-layer-opacity);
 }
 
-.arch-group button:active::before {
+.picker-group button:active::before {
   opacity: var(--pressed-state-layer-opacity);
 }
 
-.arch-group button:first-child {
-  border-radius: var(--arch-radius) var(--arch-inner) var(--arch-inner)
-    var(--arch-radius);
+.picker-group button:first-child {
+  border-radius: var(--picker-radius) var(--picker-inner) var(--picker-inner)
+    var(--picker-radius);
 }
 
-.arch-group button:last-child {
-  border-radius: var(--arch-inner) var(--arch-radius) var(--arch-radius)
-    var(--arch-inner);
+.picker-group button:last-child {
+  border-radius: var(--picker-inner) var(--picker-radius) var(--picker-radius)
+    var(--picker-inner);
 }
 
-.arch-group button[aria-pressed="true"] {
-  border-radius: var(--arch-radius);
-  background-color: var(--arch-on-container);
-  color: var(--arch-container);
+.picker-group button[aria-pressed="true"] {
+  border-radius: var(--picker-radius);
+  background-color: var(--picker-on-container);
+  color: var(--picker-container);
 }
 
-.arch-group button::after {
+.picker-group button::after {
   content: "";
   position: absolute;
   inset: -4px 0;
 }
 
-.arch-group button:first-child:active {
-  border-radius: var(--arch-radius) var(--arch-pressed) var(--arch-pressed)
-    var(--arch-radius);
+.picker-group button:first-child:active {
+  border-radius: var(--picker-radius) var(--picker-pressed) var(--picker-pressed)
+    var(--picker-radius);
 }
 
-.arch-group button:last-child:active {
-  border-radius: var(--arch-pressed) var(--arch-radius) var(--arch-radius)
-    var(--arch-pressed);
+.picker-group button:last-child:active {
+  border-radius: var(--picker-pressed) var(--picker-radius) var(--picker-radius)
+    var(--picker-pressed);
 }
 
-.arch-group button:focus-visible {
-  outline: 2px solid var(--arch-on-container);
+.picker-group button:focus-visible {
+  outline: 2px solid var(--picker-on-container);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-group button {
+  .picker-group button {
     transition: none;
   }
 }

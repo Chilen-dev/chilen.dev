@@ -287,6 +287,15 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
     </div>
   </div>
 
+  <div class="picker">
+    <p class="picker-label">Release channel</p>
+    <div class="picker-group" role="group" aria-label="Release channel">
+      <button type="button" data-channel="stable" aria-pressed="true">Stable</button>
+      <button type="button" data-channel="nightly" aria-pressed="false">Nightly</button>
+    </div>
+    <p class="picker-description" data-channel-description></p>
+  </div>
+
   <div class="cards">
     <section
       class="download-card primary"
@@ -301,14 +310,14 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
         </div>
         <p id="release-date" data-release-date>Releases 24th of December!</p>
 
-        <div class="arch-picker">
-          <p class="arch-label">CPU architecture</p>
-          <div class="arch-group" role="group" aria-label="CPU architecture">
+        <div class="picker">
+          <p class="picker-label">CPU architecture</p>
+          <div class="picker-group" role="group" aria-label="CPU architecture">
             <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
             <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
           </div>
-          <p class="arch-description" data-arch-description></p>
-          <p class="arch-note" data-arch-note></p>
+          <p class="picker-description" data-arch-description></p>
+          <p class="picker-note" data-arch-note></p>
         </div>
       </div>
       <div id="right">
