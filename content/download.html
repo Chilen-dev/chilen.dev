@@ -267,7 +267,7 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
   <div class="head">
     <span class="kicker">DOWNLOADS</span>
     <h2>Get Chilen for your desktop</h2>
-    <p>Pick your platform below. Linux and Windows builds are ready to go, macOS is on the way.</p>
+    <p>Pick your platform below. Linux, Windows and macOS builds are ready to go.</p>
 
     <div class="button-row">
       <button
@@ -310,9 +310,9 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
         </div>
         <p id="release-date" data-release-date>Releases 24th of December!</p>
 
-        <div class="picker">
+        <div class="picker" data-arch-picker data-platform="linux">
           <p class="picker-label">CPU architecture</p>
-          <div class="picker-group" role="group" aria-label="CPU architecture">
+          <div class="picker-group" role="group" aria-label="Linux CPU architecture">
             <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
             <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
           </div>
@@ -321,7 +321,7 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
         </div>
       </div>
       <div id="right">
-        <div class="os-section">
+        <div class="os-section" data-platform="linux">
           <button disabled data-format="flatpak">
             <p class="icon filled">box</p>
             <div>
@@ -362,19 +362,47 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
       </div>
     </section>
 
-    <section class="download-card secondary" id="macos">
+    <section
+      class="download-card secondary"
+      id="macos"
+      data-releases
+      data-repo="{{ site.project_repo_url | remove: 'https://github.com/' }}"
+    >
       <div id="left">
         <div class="heading-row">
           <h2>macOS</h2>
+          <p class="version" data-version hidden>v0.1.0</p>
         </div>
-        <p id="release-date">Release date to be announced!</p>
+        <p id="release-date" data-release-date>Release date to be announced!</p>
+
+        <div class="picker" data-arch-picker data-platform="macos">
+          <p class="picker-label">CPU architecture</p>
+          <div class="picker-group" role="group" aria-label="macOS CPU architecture">
+            <button type="button" data-arch="aarch64" aria-pressed="true">Apple Silicon</button>
+            <button type="button" data-arch="x86_64" aria-pressed="false">Intel</button>
+          </div>
+          <p class="picker-description" data-arch-description></p>
+        </div>
       </div>
       <div id="right">
-        <div class="os-section">
-          <div class="upcoming">
-            <p class="icon filled">upcoming</p>
-            <p class="label">Coming soon!</p>
-          </div>
+        <div class="os-section" data-platform="macos">
+          <button disabled data-format="dmg">
+            <p class="icon filled">desktop_mac</p>
+            <div>
+              <p class="label">DMG disk image</p>
+              <p class="description">Drag Chilen into Applications to install</p>
+            </div>
+            <p class="download-icon icon filled">download</p>
+          </button>
+          <button disabled data-format="zip">
+            <p class="icon filled">folder_zip</p>
+            <div>
+              <p class="label">ZIP archive</p>
+              <p class="description">Portable app bundle, no installation needed</p>
+            </div>
+            <p class="download-icon icon filled">download</p>
+          </button>
+          <p class="notice" role="status" data-notice>Release packages aren't available yet.</p>
         </div>
       </div>
       <div class="decorative-shape">
@@ -395,9 +423,9 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
         </div>
         <p id="release-date" data-release-date>Release date to be announced!</p>
 
-        <div class="picker">
+        <div class="picker" data-arch-picker data-platform="windows">
           <p class="picker-label">CPU architecture</p>
-          <div class="picker-group" role="group" aria-label="CPU architecture">
+          <div class="picker-group" role="group" aria-label="Windows CPU architecture">
             <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
             <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
           </div>
@@ -406,7 +434,7 @@ fonts: [NotoSans-Regular, NotoSans-Medium, NotoSans-Black, MaterialSymbolsRounde
         </div>
       </div>
       <div id="right">
-        <div class="os-section">
+        <div class="os-section" data-platform="windows">
           <button disabled data-format="msi">
             <p class="icon filled">install_desktop</p>
             <div>

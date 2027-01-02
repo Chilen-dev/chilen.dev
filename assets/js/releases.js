@@ -19,10 +19,23 @@
     rpm: ".rpm",
     msi: ".msi",
     zip: ".zip",
+    dmg: ".dmg",
+  };
+  // Asset names that do not carry a platform token are unambiguous already;
+  // zip exists for both macOS and Windows, so those groups need the token.
+  const PLATFORM_TOKENS = {
+    windows: "windows",
+    macos: "macos",
   };
   const ARCH_DESCRIPTIONS = {
-    x86_64: "Most desktops and laptops.",
-    aarch64: "Some laptops and mobile devices.",
+    default: {
+      x86_64: "Most desktops and laptops.",
+      aarch64: "Some laptops and mobile devices.",
+    },
+    macos: {
+      aarch64: "Most Macs since 2020.",
+      x86_64: "Older Intel Macs.",
+    },
   };
   const CHANNEL_DESCRIPTIONS = {
     stable: "Tagged releases.",
@@ -38,8 +51,8 @@
   let channel = "stable";
   const detectedArch = detectArch();
 
-  // Each card carries its own architecture picker state. Format buttons are
-  // grouped by os-section so a missing Windows package reports under Windows.
+  // Each architecture picker carries its own state per platform. Format buttons
+  // are grouped by os-section so a missing Windows package reports under Windows.
   const views = cards.map((card) => {
     const releaseDate = card.querySelector("[data-release-date]");
     const notice = card.querySelector("[data-notice]");
@@ -47,11 +60,26 @@
       .map((section) => ({
         buttons: [...section.querySelectorAll("[data-format]")],
         notice: section.querySelector("[data-notice]"),
+        platform: section.dataset.platform || "",
       }))
       .filter((group) => group.buttons.length > 0);
     if (!groups.length) {
-      groups.push({ buttons: [...card.querySelectorAll("[data-format]")], notice });
+      groups.push({
+        buttons: [...card.querySelectorAll("[data-format]")],
+        notice,
+        platform: card.dataset.platform || "",
+      });
     }
+    const pickers = [...card.querySelectorAll("[data-arch-picker]")].map((picker) => {
+      const platform = picker.dataset.platform || "";
+      return {
+        platform,
+        arch: defaultArch(platform),
+        archButtons: [...picker.querySelectorAll("[data-arch]")],
+        archDescription: picker.querySelector("[data-arch-description]"),
+        archNote: picker.querySelector("[data-arch-note]"),
+      };
+    });
     return {
       card,
       version: card.querySelector("[data-version]"),
@@ -59,12 +87,9 @@
       notice,
       placeholderDate: releaseDate ? releaseDate.textContent : "",
       placeholderNotice: notice ? notice.innerHTML : "",
-      archButtons: [...card.querySelectorAll("[data-arch]")],
-      archDescription: card.querySelector("[data-arch-description]"),
-      archNote: card.querySelector("[data-arch-note]"),
       formatButtons: [...card.querySelectorAll("[data-format]")],
       groups,
-      arch: detectedArch,
+      pickers,
     };
   });
 
@@ -74,23 +99,41 @@
     return /aarch64|arm64|armv8/i.test(navigator.userAgent) ? "aarch64" : "x86_64";
   }
 
-  function findAsset(release, format, arch) {
+  // Browsers cannot reliably detect Apple Silicon, so macOS always starts
+  // on aarch64. Other platforms follow the reported architecture.
+  function defaultArch(platform) {
+    return platform === "macos" ? "aarch64" : detectedArch;
+  }
+
+  function archDescription(platform, arch) {
+    const descriptions = ARCH_DESCRIPTIONS[platform] || ARCH_DESCRIPTIONS.default;
+    return descriptions[arch] || "";
+  }
+
+  function findAsset(release, format, arch, platform) {
     const extension = EXTENSIONS[format];
     const tokens = ARCH_TOKENS[arch];
     if (!extension || !tokens) return undefined;
+    const platformToken = PLATFORM_TOKENS[platform];
     return release.assets.find((asset) => {
       const name = asset.name.toLowerCase();
+      if (platformToken && !name.includes(platformToken)) return false;
       return name.endsWith(extension) && tokens.some((token) => name.includes(token));
     });
   }
 
-  function renderArch(view) {
-    view.archButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.arch === view.arch));
+  function renderArch(picker) {
+    picker.archButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.arch === picker.arch));
     });
-    if (view.archDescription) {
-      view.archDescription.textContent = ARCH_DESCRIPTIONS[view.arch];
+    if (picker.archDescription) {
+      picker.archDescription.textContent = archDescription(picker.platform, picker.arch);
     }
+  }
+
+  function groupArch(view, platform) {
+    const picker = view.pickers.find((item) => item.platform === platform);
+    return picker ? picker.arch : detectedArch;
   }
 
   function renderChannel() {
@@ -177,9 +220,10 @@
   function renderFormats(view, release) {
     const link = `<a href="${release.html_url}">See the release page</a>`;
     view.groups.forEach((group) => {
+      const arch = groupArch(view, group.platform);
       let missing = 0;
       group.buttons.forEach((button) => {
-        const asset = findAsset(release, button.dataset.format, view.arch);
+        const asset = findAsset(release, button.dataset.format, arch, group.platform);
         if (!asset) {
           missing += 1;
           button.disabled = true;
@@ -200,14 +244,14 @@
       setNotice(
         group.notice,
         missing === group.buttons.length
-          ? `No ${view.arch} packages in this release yet. ${link}.`
-          : `Some ${view.arch} packages aren't available yet. ${link} for the rest.`
+          ? `No ${arch} packages in this release yet. ${link}.`
+          : `Some ${arch} packages aren't available yet. ${link} for the rest.`
       );
     });
   }
 
   function renderView(view) {
-    renderArch(view);
+    view.pickers.forEach(renderArch);
     if (failed[channel]) {
       renderError(view);
       return;
@@ -250,20 +294,22 @@
   }
 
   views.forEach((view) => {
-    view.archButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        view.arch = button.dataset.arch;
-        renderView(view);
+    view.pickers.forEach((picker) => {
+      picker.archButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          picker.arch = button.dataset.arch;
+          renderView(view);
+        });
       });
-    });
 
-    // Rendered once up front so switching arch never shifts the layout.
-    if (!view.archNote) return;
-    if (detectedArch) {
-      view.archNote.textContent = `Detected: ${detectedArch}`;
-    } else {
-      view.archNote.hidden = true;
-    }
+      if (!picker.archNote) return;
+      // macOS has no detection note: the default is fixed to Apple Silicon.
+      if (picker.platform !== "macos") {
+        picker.archNote.textContent = `Detected: ${detectedArch}`;
+      } else {
+        picker.archNote.hidden = true;
+      }
+    });
   });
 
   channelButtons.forEach((button) => {

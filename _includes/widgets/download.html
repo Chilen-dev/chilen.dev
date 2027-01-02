@@ -66,6 +66,30 @@
       margin-top: var(--spacing-large);
     }
 
+    #download-section .os-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--spacing-small);
+      margin-bottom: var(--spacing-small);
+    }
+
+    #download-section .os-header .os-name {
+      margin: 0;
+    }
+
+    #download-section .picker-inline {
+      margin-top: 0;
+      min-width: 0;
+    }
+
+    #download-section .picker-inline .picker-group button {
+      height: 32px;
+      padding-inline: var(--spacing-small);
+      font-size: var(--font-size-smaller);
+    }
+
     #download-section #right hr {
       background-color: var(--on-primary-container);
       opacity: 0.4;
@@ -135,15 +159,6 @@
     </div>
     <p id="release-date" data-release-date>Releases 24th of December!</p>
     <div class="picker">
-      <p class="picker-label">CPU architecture</p>
-      <div class="picker-group" role="group" aria-label="CPU architecture">
-        <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
-        <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
-      </div>
-      <p class="picker-description" data-arch-description></p>
-      <p class="picker-note" data-arch-note></p>
-    </div>
-    <div class="picker">
       <p class="picker-label">Release channel</p>
       <div class="picker-group" role="group" aria-label="Release channel">
         <button type="button" data-channel="stable" aria-pressed="true">Stable</button>
@@ -161,8 +176,16 @@
     </button>
   </div>
   <div id="right">
-    <div class="os-section">
-      <p class="os-name">Linux</p>
+    <div class="os-section" data-platform="linux">
+      <div class="os-header">
+        <p class="os-name">Linux</p>
+        <div class="picker picker-inline" data-arch-picker data-platform="linux">
+          <div class="picker-group" role="group" aria-label="Linux CPU architecture">
+            <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
+            <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
+          </div>
+        </div>
+      </div>
       <button disabled data-format="flatpak">
         <p class="icon filled">box</p>
         <div>
@@ -201,8 +224,16 @@
       </p>
     </div>
     <hr>
-    <div class="os-section">
-      <p class="os-name">Windows</p>
+    <div class="os-section" data-platform="windows">
+      <div class="os-header">
+        <p class="os-name">Windows</p>
+        <div class="picker picker-inline" data-arch-picker data-platform="windows">
+          <div class="picker-group" role="group" aria-label="Windows CPU architecture">
+            <button type="button" data-arch="x86_64" aria-pressed="true">x86_64</button>
+            <button type="button" data-arch="aarch64" aria-pressed="false">aarch64</button>
+          </div>
+        </div>
+      </div>
       <button disabled data-format="msi">
         <p class="icon filled">install_desktop</p>
         <div>
@@ -222,12 +253,33 @@
       <p class="notice" role="status" data-notice hidden></p>
     </div>
     <hr>
-    <div class="os-section">
-      <p class="os-name">macOS</p>
-      <div class="upcoming">
-        <p class="icon filled">upcoming</p>
-        <p class="label">Coming soon!</p>
+    <div class="os-section" data-platform="macos">
+      <div class="os-header">
+        <p class="os-name">macOS</p>
+        <div class="picker picker-inline" data-arch-picker data-platform="macos">
+          <div class="picker-group" role="group" aria-label="macOS CPU architecture">
+            <button type="button" data-arch="aarch64" aria-pressed="true">Apple Silicon</button>
+            <button type="button" data-arch="x86_64" aria-pressed="false">Intel</button>
+          </div>
+        </div>
       </div>
+      <button disabled data-format="dmg">
+        <p class="icon filled">desktop_mac</p>
+        <div>
+          <p class="label">DMG disk image</p>
+          <p class="description">Drag Chilen into Applications to install</p>
+        </div>
+        <p class="download-icon icon filled">download</p>
+      </button>
+      <button disabled data-format="zip">
+        <p class="icon filled">folder_zip</p>
+        <div>
+          <p class="label">ZIP archive</p>
+          <p class="description">Portable app bundle, no installation needed</p>
+        </div>
+        <p class="download-icon icon filled">download</p>
+      </button>
+      <p class="notice" role="status" data-notice hidden></p>
     </div>
   </div>
   <div id="decorative-shape">
